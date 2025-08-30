@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Ansh Biswas!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Cinzel+Decorative:wght@700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .parallax {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.7), rgba(78, 205, 196, 0.7));
+            z-index: -1;
+        }
+
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+
+        .intro-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .countdown {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            color: #ff4d4d;
+            text-shadow: 0 0 20px #ff4d4d;
+            animation: pulse 1.5s infinite;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+            max-width: 900px;
+            margin: 20px;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 1.5s ease-in-out;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .container.reveal {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 4rem;
+            color: #ff4d4d;
+            text-shadow: 0 0 15px #ff4d4d, 0 0 30px #ff4d4d;
+            margin-bottom: 20px;
+            animation: glow 2s infinite alternate;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+
+        .message p {
+            display: none;
+        }
+
+        .message p.show {
+            display: block;
+            animation: type 2s steps(40, end);
+        }
+
+        .celebrate-btn, .gift-box {
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            background: #ff4d4d;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            margin: 20px 10px;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        .celebrate-btn:hover, .gift-box:hover {
+            background: #e63939;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 77, 77, 0.7);
+        }
+
+        .gift-box {
+            background: #ffe66d;
+            color: #333;
+        }
+
+        .gift-message {
+            display: none;
+            font-size: 1.5rem;
+            color: #ffe66d;
+            margin-top: 20px;
+            animation: bounceIn 1s ease-in-out;
+        }
+
+
+.gift-message.show {
+            display: block;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 15px #ff4d4d, 0 0 30px #ff4d4d; }
+            100% { text-shadow: 0 0 25px #ff4d4d, 0 0 50px #ff4d4d; }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes type {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .message { font-size: 1rem; padding: 15px; }
+            .celebrate-btn, .gift-box { font-size: 1.1rem; padding: 12px 24px; }
+            .countdown { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="parallax"></div>
+    <div class="intro-overlay">
+        <div class="countdown">Get Ready!</div>
+    </div>
+    <div class="container">
+        <h1>Happy Birthday, Ansh Biswas! 🎉</h1>
+        <div class="message">
+            <p>Dear Ansh,</p>
+            <p>You’re a superstar, and today is all about celebrating YOU! Wishing you a birthday filled with laughter, love, and epic adventures.</p>
+            <p>May this year bring you closer to your dreams and shower you with endless joy! 🥳🎂</p>
+            <p>With tons of love,</p>
+            <p>[MAFIA]</p>
+        </div>
+        <button class="celebrate-btn">Celebrate Ansh!</button>
+        <button class="gift-box">Open Your Surprise Gift!</button>
+        <div class="gift-message">🎁 Surprise! You’re getting a year full of happiness and success!</div>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+    <!-- Optional: Uncomment for background music (requires internet) -->
+    <!--
+    <audio autoplay loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script>
+        // Intro sequence with thematic phrases
+        const countdownElement = document.querySelector('.countdown');
+        const introOverlay = document.querySelector('.intro-overlay');
+        const container = document.querySelector('.container');
+        const introPhrases = ['Get Ready!', 'It’s Time!', 'For Ansh!', 'Celebrate!'];
+        let phraseIndex = 0;
+
+        const introInterval = setInterval(() => {
+            if (phraseIndex < introPhrases.length - 1) {
+                phraseIndex++;
+                countdownElement.textContent = introPhrases[phraseIndex];
+            } else {
+                setTimeout(() => {
+                    introOverlay.classList.add('hidden');
+                    container.classList.add('reveal');
+                    clearInterval(introInterval);
+                }, 1000);
+            }
+        }, 1000);
+
+        // Typing effect for message
+        const messageParagraphs = document.querySelectorAll('.message p');
+        let delay = 4000; // Start after intro
+        messageParagraphs.forEach((p, index) => {
+
+setTimeout(() => {
+                p.classList.add('show');
+                p.style.overflow = 'hidden';
+                p.style.whiteSpace = 'nowrap';
+                p.style.width = '0';
+                p.style.animation = type  (40, end) ;
+            }, delay + index * 2000);
+        });
+
+        // Confetti on button click
+        document.querySelector('.celebrate-btn').addEventListener('click', () => {
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 },
+                colors: ['#ff4d4d', '#4ecdc4', '#ffe66d', '#ff9f43'],
+                shapes: ['circle', 'square', 'star']
+            });
+            // Optional: Uncomment for click sound
+            // new Audio('https://www.soundjay.com/buttons/button-3.mp3').play();
+        });
+
+        // Gift box surprise
+        document.querySelector('.gift-box').addEventListener('click', () => {
+            const giftMessage = document.querySelector('.gift-message');
+            giftMessage.classList.add('show');
+            gsap.to('.gift-box', { scale: 0, opacity: 0, duration: 0.5 });
+            confetti({
+                particleCount: 300,
+                spread: 120,
+                origin: { y: 0.8 },
+                colors: ['#ffe66d', '#ff4d4d']
+            });
+            // Optional: Uncomment for gift sound
+            // new Audio('https://www.soundjay.com/misc/magic-chime-02.mp3').play();
+        });
+
+        // Confetti on page load
+        window.onload = () => {
+            setTimeout(() => {
+                confetti({
+                    particleCount: 250,
+                    spread: 100,
+                    origin: { y: 0.5 }
+                });
+            }, 5000); // After intro
+        };
+
+        // Random confetti bursts
+        setInterval(() => {
+            if (Math.random() > 0.6) {
+                confetti({
+                    particleCount: 80,
+                    spread: 60,
+                    origin: { x: Math.random(), y: Math.random() - 0.2 }
+                });
+            }
+        }, 5000);
+
+        // GSAP parallax effect
+        window.addEventListener('mousemove', (e) => {
+            gsap.to('.parallax', {
+                x: (e.clientX / window.innerWidth - 0.5) * 50,
+                y: (e.clientY / window.innerHeight - 0.5) * 50,
+                duration: 1,
+                ease: 'power2.out'
+            });
+        });
+    </script>
+</body>
+</html>
